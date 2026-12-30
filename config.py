@@ -1,0 +1,5 @@
+SHOP_NAME = "نظاراتي"
+CURRENCY = "ج.م"
+SHOP_PHONE = ""
+SHOP_FB = ""
+FOOTER_PHRASE = "شرفتنا ونورتنا 😊"
