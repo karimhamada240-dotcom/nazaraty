@@ -1,10 +1,25 @@
-# Nazaraty
+# Nazaraty · نظاراتي
 
-Arabic desktop application for frames, orders, receipts, customer records and reports, built with PySide6 and SQLite.
+An Arabic desktop app for optical shops. Track frames, customer orders, stock and receipts in a local SQLite database.
 
-## Getting started
+<img src="assets/logo.png" width="120" alt="Nazaraty">
 
-Use an isolated Python environment from the project directory.
+## Try an order from start to finish
+
+Create a demo frame with one unit in stock. Add a sample customer, create an order for the frame and confirm it. Stock drops to zero. Cancel the order and check that the unit returns to inventory. The included test also checks that a second cancellation cannot add another unit.
+
+```mermaid
+flowchart LR
+    A[Draft order] --> B[Confirm]
+    B --> C[Reserve frame]
+    C --> D[Mark ready]
+    D --> E[Cancel]
+    E --> F[Restore stock once]
+```
+
+## Run locally
+
+Use Python 3.11 and PowerShell from the repository root.
 
 ```powershell
 python -m venv .venv
@@ -12,12 +27,22 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Run `python app.py`. The demo uses a new Nazaraty-Demo folder under the user profile unless NAZARATY_DATA is set. Set it to a fresh demo location before launching. Contact fields in config.py are blank.
+```powershell
+$env:NAZARATY_DATA = Join-Path $HOME "Nazaraty-Demo"
+python app.py
+```
 
-## Project files
+Choose a fresh folder for the demo. The app writes its database and backups outside the source tree by default. Keep receipts, exports and real customer data out of Git.
 
-- Start with `app.py`.
+## Where to look
 
-## Notes
+| File | Responsibility |
+| --- | --- |
+| [app.py](app.py) | Arabic interface, order flow and backups |
+| [db.py](db.py) | SQLite schema, stock changes and payment rules |
+| [invoice.py](invoice.py) | Receipt layout |
+| [config.py](config.py) | Currency and blank contact fields |
 
-Use sample records only. The package excludes the shop database, invoices and backups.
+## Check the order rules
+
+Run `python -m unittest discover -s tests -v` from the project root. It uses a temporary database and requires only the standard library.
